@@ -1,5 +1,7 @@
 # Clause
 
+> **Use it from your AI agent.** The [Contract Explained with Checked Quotes](https://agensi.io/skills/contract-explained-with-checked-quotes) skill on Agensi teaches Claude Code, Codex, Cursor and other agents to run it for you.
+
 Reads a contract (a lease, a loan, a subscription, a job offer) and tells you, in plain words, what
 it asks of you:
 
