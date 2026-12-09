@@ -1,6 +1,6 @@
 # Clause
 
-> **Use it from your AI agent.** The [Contract Explained with Checked Quotes](https://agensi.io/skills/contract-explained-with-checked-quotes) skill on Agensi teaches Claude Code, Codex, Cursor and other agents to run it for you. Also on [Payhip](https://payhip.com/b/ZIvrq) and [Gumroad](https://iustinprodan.gumroad.com/l/jiwirm).
+> **Use it from your AI agent.** The [Contract Review in Plain English with Checked Quotes](https://agensi.io/skills/contract-review-in-plain-english-with-checked-quotes) skill on Agensi teaches Claude Code, Codex, Cursor and other agents to run it for you. Also on [Payhip](https://payhip.com/b/ZIvrq) and [Gumroad](https://iustinprodan.gumroad.com/l/jiwirm).
 
 Reads a contract (a lease, a loan, a subscription, a job offer) and tells you, in plain words, what
 it asks of you:
@@ -268,7 +268,7 @@ them, or tell a reworded clause from a changed one.
 An agent can write the findings itself, so it needs neither Qwen2.5-7B nor a GPU. What it can't do
 alone is read a DOCX or a PDF's clauses faithfully, line two versions up clause by clause, or check
 its own statements against the text. Clause does those three things from the command line. The
-[Clause skill on Agensi](https://agensi.io/skills/contract-explained-with-checked-quotes) puts them
+[Clause skill on Agensi](https://agensi.io/skills/contract-review-in-plain-english-with-checked-quotes) puts them
 to work:
 
 ```bash
