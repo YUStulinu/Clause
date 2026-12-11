@@ -2,6 +2,8 @@
 
 > **Use it from your AI agent.** The [Contract Review in Plain English with Checked Quotes](https://agensi.io/skills/contract-review-in-plain-english-with-checked-quotes) skill on Agensi teaches Claude Code, Codex, Cursor and other agents to run it for you. Also on [Payhip](https://payhip.com/b/ZIvrq) and [Gumroad](https://iustinprodan.gumroad.com/l/jiwirm).
 
+> **Try it free first.** [Clause Lite](https://agensi.io/skills/free-contract-explainer-plain-english-with-quotes) is a free, instructions-only version: paste your input and your agent does the core job, nothing to install. Also on [Payhip](https://payhip.com/b/bYOmG) and [Gumroad](https://iustinprodan.gumroad.com/l/clause-lite).
+
 Reads a contract (a lease, a loan, a subscription, a job offer) and tells you, in plain words, what
 it asks of you:
 
