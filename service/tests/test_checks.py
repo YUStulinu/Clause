@@ -75,6 +75,21 @@ def test_names_catch_a_swapped_party():
     assert unseen_names("Customer pays fees.", "The Supplier pays the fees.", "you (the Customer)") == ["Customer"]
 
 
+def test_names_skip_an_ordinary_word_that_starts_the_statement():
+    contract = ("2. Late payment\nIf the rent is paid late, the Tenant owes penalties of 0.1% of the monthly rent "
+                "for each day of delay.\nThe Customer data stays with the Landlord. Either party may end it.")
+    quote = "the Tenant owes penalties of 0.1% of the monthly rent for each day of delay"
+    statement = "Late rent costs the Tenant 0.1% of the monthly rent per day."
+    assert unseen_names(statement, quote) == ["Late"]  # without the contract, as before
+    assert unseen_names(statement, quote, "", contract) == []
+    # A name the contract never writes in lower case is still caught, also at the start.
+    assert unseen_names("Popescu owes 0.1% per day.", quote, "", contract) == ["Popescu"]
+    # A party the contract capitalises inside a sentence is still checked.
+    assert unseen_names("Customer owes 0.1% per day.", quote, "", contract + " the customer") == ["Customer"]
+    # Only the start of a sentence is excused, not the middle.
+    assert unseen_names("The Tenant pays when Late.", quote, "", contract) == ["Late"]
+
+
 def test_personal_puts_the_party_in_place_of_you():
     assert personal("You must pay your rent.", "the Tenant") == "the Tenant must pay the Tenant's rent."
     assert personal("You must pay.", "both") == "You must pay."

@@ -38,17 +38,41 @@ WORD = re.compile(r"[\wăâîșț]+", re.IGNORECASE)
 PRONOUNS = {"you", "your", "yours", "we", "our", "us", "dumneavoastră", "dumneavoastra", "dvs", "noi"}
 
 
-def unseen_names(statement: str, quote: str, context: str = "") -> list[str]:
+def at_sentence_start(s: str, i: int) -> bool:
+    """True when position i starts a sentence, a line or a numbered heading ("2. Late payment")."""
+    before = s[:i].rstrip(" \t\"'“”‘’„(*•-")
+    return not before or before[-1] in ".!?:;\n\r"
+
+
+def common_word(word: str, text: str) -> bool:
+    """A capitalised word at the start of a sentence is an ordinary word, not a name, when the
+    contract writes it in lower case and never capitalises it inside a sentence: "Late" in "Late
+    rent costs..." when the contract says "paid late". A defined party ("the Customer") is
+    capitalised inside sentences, so it is still checked."""
+    low = word.lower()
+    if not re.search(r"(?<![\w])" + re.escape(low) + r"(?![\w])", text):
+        return False
+    cap = low[:1].upper() + low[1:]
+    return all(at_sentence_start(text, m.start())
+               for m in re.finditer(r"(?<![\w])" + re.escape(cap) + r"(?![\w])", text))
+
+
+def unseen_names(statement: str, quote: str, context: str = "", text: str = "") -> list[str]:
     """Capitalised words in the statement with no word of the same stem in the quote. A quote in the
     first or second person ("you must pay") names nobody: then a name that the clause or the
-    contract's opening defines (the Customer, the Company) is accepted."""
+    contract's opening defines (the Customer, the Company) is accepted. With the contract's text, a
+    word that only starts the statement and is an ordinary word in the contract is not a name
+    (common_word)."""
     words = [w.lower() for w in WORD.findall(quote)]
     personal = any(w in PRONOUNS for w in words)
     around = [w.lower() for w in WORD.findall(context)] if personal else []
     out = []
-    for n in NAME.findall(statement):
+    for m in NAME.finditer(statement):
+        n = m.group()
         low = n.lower().strip("'’-")
         if low in STOP:
+            continue
+        if text and at_sentence_start(statement, m.start()) and common_word(n, text):
             continue
         stem = low[: min(5, len(low))]
         if not any(w.startswith(stem) for w in words) and not any(w.startswith(stem) for w in around):
@@ -85,7 +109,7 @@ def verify(findings: list[Finding], text: str, clauses: list[ClauseRef], nli) ->
         missing = [v for v in numbers.unsupported(f.summary, source) if v not in ignore]
         f.checks["numbers"] = "ok" if not missing else "missing " + ", ".join(f"{v:g}" for v in missing)
         span = spans.get(f.clause, (a.start, a.end))
-        names = unseen_names(f.summary, source, text[:1500] + "\n" + text[span[0]:span[1]])
+        names = unseen_names(f.summary, source, text[:1500] + "\n" + text[span[0]:span[1]], text)
         f.checks["names"] = "ok" if not names else "not in the quote: " + ", ".join(names)
         pending.append((f, source))
     judged = nli([(source, personal(f.summary, f.party)) for f, source in pending]) if pending else []
