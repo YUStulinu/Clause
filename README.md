@@ -285,9 +285,15 @@ comes back, including two on the same quote. `--no-nli` skips the entailment mod
 only `rapidfuzz` and `httpx` (`requirements-check.txt`). The anchor, numbers and names still run,
 but a statement that reverses its quote ("may sublet" from "may not sublet") is then not caught.
 
-The skill's own checker (one Python file, standard library only) can also write the changes the
-user wants to ask for into the contract as a Word redline: each change a tracked change at the
-place its quote anchors to, with its reason as a comment, for the other party to accept or reject.
+The skill has its own checker (Python, standard library only), so it also works without this app. It
+does more than the commands above:
+- it reads PDF, Word and text contracts, and makes a summary page to take to the signing;
+- it flags many summaries that lose a "not", swap the parties or turn "may" into "must";
+- it works out the last day to give notice, shows the sum, and writes a calendar file;
+- it lists the clauses nobody mentioned, missing topics, blanks and number errors in the draft;
+- it works out a loan's APR again from the payments and fees;
+- it writes the changes the user wants to ask for into a copy of the original Word file, as tracked
+  changes with their reasons as comments, for the other party to accept or reject.
 
 On the sample lease, Claude wrote 9 findings as an agent, 3 of them wrong on purpose:
 - the full check confirmed the 6 right ones (entailment 0.90 to 1.00);
