@@ -358,3 +358,7 @@ Clause is MIT ([LICENSE](LICENSE)). It uses:
 | mDeBERTa-v3-base-xnli-multilingual-nli-2mil7 | MIT |
 | PyTorch, Transformers, FastAPI, RapidFuzz | BSD / Apache 2.0 / MIT / MIT |
 | CUAD v1 (evaluation only, not in this repository) | CC BY 4.0, The Atticus Project |
+
+---
+
+[Commit history](https://github.com/YUStulinu/Clause/commits/main/) · [Contributors](https://github.com/YUStulinu/Clause/graphs/contributors)
