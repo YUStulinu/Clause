@@ -1,6 +1,6 @@
 # Clause
 
-> **Use it from your AI agent.** The [Contract Review in Plain English with Checked Quotes](https://agensi.io/skills/contract-review-in-plain-english-with-checked-quotes) skill on Agensi teaches Claude Code, Codex, Cursor and other agents to run it for you. Also on [Payhip](https://payhip.com/b/ZIvrq), [Gumroad](https://iustinprodan.gumroad.com/l/jiwirm) and [AgentAlley](https://agentalley.io/item/?slug=clause-contracts-explained-with-checked-quotes).
+> **Use it from your AI agent.** The [Contract Review & Contract Redline in Plain English, Checked](https://agensi.io/skills/contract-review-contract-redline-in-plain-english-checked) skill on Agensi teaches Claude Code, Codex, Cursor and other agents to run it for you. Also on [Payhip](https://payhip.com/b/ZIvrq), [Gumroad](https://iustinprodan.gumroad.com/l/jiwirm) and [AgentAlley](https://agentalley.io/item/?slug=clause-contracts-explained-with-checked-quotes).
 
 > **Try it free first.** [Clause Lite](https://agensi.io/skills/free-contract-explainer-plain-english-with-quotes) is a free, instructions-only version: paste your input and your agent does the core job, nothing to install. Also on [Payhip](https://payhip.com/b/bYOmG), [Gumroad](https://iustinprodan.gumroad.com/l/clause-lite) and [AgentAlley](https://agentalley.io/item/?slug=clause-lite-free-any-contract-in-plain-english).
 
@@ -270,7 +270,7 @@ them, or tell a reworded clause from a changed one.
 An agent can write the findings itself, so it needs neither Qwen2.5-7B nor a GPU. What it can't do
 alone is read a DOCX or a PDF's clauses faithfully, line two versions up clause by clause, or check
 its own statements against the text. Clause does those three things from the command line. The
-[Clause skill on Agensi](https://agensi.io/skills/contract-review-in-plain-english-with-checked-quotes) puts them
+[Clause skill on Agensi](https://agensi.io/skills/contract-review-contract-redline-in-plain-english-checked) puts them
 to work:
 
 ```bash
